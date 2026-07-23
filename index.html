@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>AI Consulting Agents | PwC</title>
+<style>
+:root{
+  --orange:#FD5108;--orange-2:#FF7A3D;--orange-3:#F6A300;--orange-tint:#FFF1EA;
+  --black:#000;--ink:#171717;--muted:#686868;--line:#E7E5E2;--bg:#F7F7F5;--white:#FFF;
+  --shadow:0 22px 70px -40px rgba(0,0,0,.42);--shadow-orange:0 24px 58px -32px rgba(253,81,8,.62);
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,a{font:inherit}
+a{color:inherit}
+::selection{background:#FFD9C6;color:#000}
+
+.pwc-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.pwc-logo img{display:block;width:65px;height:43px;object-fit:cover;object-position:center 42%}
+.brand-label{padding-left:12px;border-left:1px solid var(--line);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+header{position:fixed;z-index:100;top:0;left:0;right:0;height:70px;padding:0 42px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.91);backdrop-filter:blur(15px);border-bottom:1px solid rgba(231,229,226,.92)}
+nav{display:flex;gap:5px;align-items:center}
+nav a{font-size:12px;text-decoration:none;color:var(--muted);font-weight:650;padding:8px 12px;border-radius:999px;transition:.2s}
+nav a:hover{background:var(--orange-tint);color:var(--orange)}
+.nav-cta{background:#111!important;color:#fff!important;padding:9px 15px!important}
+.nav-cta:hover{background:var(--orange)!important}
+
+.hero{min-height:720px;padding:145px 44px 96px;position:relative;overflow:hidden;background:
+  radial-gradient(900px 520px at 86% 14%,rgba(253,81,8,.19),transparent 64%),
+  radial-gradient(620px 480px at 15% 90%,rgba(246,163,0,.10),transparent 60%),var(--bg)}
+.hero-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.14fr .86fr;gap:70px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:2.3px;text-transform:uppercase;color:var(--orange);font-weight:800;margin-bottom:18px}
+.eyebrow::before{content:"";width:26px;height:3px;border-radius:9px;background:var(--orange)}
+h1{font-size:clamp(48px,6vw,78px);line-height:.98;letter-spacing:-3.2px;font-weight:800;max-width:760px}
+h1 span{color:var(--orange)}
+.hero-copy{font-size:19px;color:#383838;max-width:720px;margin-top:24px;line-height:1.6}
+.hero-copy b{color:#000}
+.hero-actions{display:flex;gap:12px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;font-size:13px;font-weight:750;text-decoration:none;cursor:pointer;transition:.22s}
+.btn.primary{background:#111;color:#fff;box-shadow:0 12px 28px -18px #000}
+.btn.primary:hover{background:var(--orange);transform:translateY(-2px)}
+.btn.secondary{background:#fff;border:1px solid var(--line);color:#222}
+.btn.secondary:hover{border-color:#CFCBC6;transform:translateY(-2px)}
+.hero-meta{display:flex;gap:12px;margin-top:42px;flex-wrap:wrap}
+.metric{background:rgba(255,255,255,.78);border:1px solid rgba(231,229,226,.9);border-radius:16px;padding:14px 18px;min-width:128px;backdrop-filter:blur(8px)}
+.metric strong{display:block;font-size:24px;line-height:1;color:#111;letter-spacing:-1px}
+.metric span{display:block;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:750;margin-top:7px}
+
+.hero-visual{position:relative;min-height:470px;display:grid;place-items:center}
+.orbit{width:min(440px,100%);aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 38% 32%,#fff 0 22%,#FFF4EE 48%,#FFE1D0 100%);box-shadow:var(--shadow-orange);border:1px solid #FFD8C4}
+.orbit::before,.orbit::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(253,81,8,.22)}
+.orbit::before{inset:45px}.orbit::after{inset:93px}
+.orbit-core{position:absolute;inset:50%;transform:translate(-50%,-50%);width:138px;height:138px;border-radius:50%;display:grid;place-items:center;background:#111;color:#fff;box-shadow:0 22px 44px -22px rgba(0,0,0,.6)}
+.orbit-core svg{width:54px;height:54px;stroke:var(--orange-2);fill:none;stroke-width:1.7}
+.orbit-item{position:absolute;width:56px;height:56px;border-radius:17px;background:#fff;border:1px solid #F0E9E5;display:grid;place-items:center;box-shadow:0 14px 30px -22px rgba(0,0,0,.8);animation:float 5s ease-in-out infinite}
+.orbit-item svg{width:27px;height:27px;stroke:#171717;fill:none;stroke-width:1.8}
+.orbit-item:nth-child(2){top:6%;left:44%;animation-delay:-.4s}.orbit-item:nth-child(3){top:22%;right:3%;animation-delay:-1.4s}.orbit-item:nth-child(4){bottom:19%;right:8%;animation-delay:-2.4s}.orbit-item:nth-child(5){bottom:2%;left:40%;animation-delay:-3.2s}.orbit-item:nth-child(6){bottom:22%;left:4%;animation-delay:-1.9s}.orbit-item:nth-child(7){top:20%;left:6%;animation-delay:-2.8s}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+.section{max-width:1180px;margin:0 auto;padding:92px 44px}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}
+.section-title h2{font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-1.8px}
+.section-title p{max-width:560px;color:var(--muted);font-size:16px}
+
+.controls{position:sticky;top:83px;z-index:40;background:rgba(247,247,245,.93);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;align-items:center;gap:10px;box-shadow:0 16px 40px -34px #000;margin-bottom:26px}
+.search{position:relative;flex:0 0 280px;min-width:240px}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:#777;fill:none;stroke-width:2}
+.search input{width:100%;height:44px;border:1px solid transparent;border-radius:13px;background:#fff;padding:0 15px 0 41px;outline:none;color:#111}
+.search input:focus{border-color:#FFB691;box-shadow:0 0 0 4px rgba(253,81,8,.09)}
+.filters{display:flex;gap:7px;overflow:auto;scrollbar-width:none;flex:1;min-width:0}
+.filters::-webkit-scrollbar{display:none}
+.filter{white-space:nowrap;height:40px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#555;padding:0 13px;font-size:11px;font-weight:750;cursor:pointer;transition:.2s}
+.filter:hover,.filter.active{background:#111;color:#fff;border-color:#111}
+.result-count{font-size:11px;color:var(--muted);font-weight:750;white-space:nowrap;padding:0 7px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-height:340px;display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:var(--shadow);transition:.3s;opacity:0;transform:translateY(22px)}
+.card.in{opacity:1;transform:none}
+.card::after{content:"";position:absolute;right:-55px;bottom:-75px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(253,81,8,.13),transparent 69%);pointer-events:none}
+.card:hover{transform:translateY(-7px);border-color:#FFD0B9;box-shadow:0 28px 65px -38px rgba(253,81,8,.8)}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.card-icon{width:50px;height:50px;border-radius:15px;background:var(--orange-tint);display:grid;place-items:center;flex-shrink:0}
+.card-icon svg{width:26px;height:26px;stroke:var(--orange);fill:none;stroke-width:1.8}
+.status{font-size:9px;letter-spacing:.8px;text-transform:uppercase;font-weight:800;color:#34723A;background:#EDF7EE;border:1px solid #CBE7CF;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.card-kicker{font-size:10px;color:var(--orange);letter-spacing:1.6px;text-transform:uppercase;font-weight:800;margin-top:22px}
+.card h3{font-size:21px;line-height:1.16;letter-spacing:-.55px;margin-top:7px}
+.card-summary{font-size:13.5px;color:#575757;margin-top:12px;line-height:1.56}
+.card-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+.pill{font-size:10px;font-weight:750;color:#555;background:#F5F4F2;border:1px solid #ECEAE7;padding:5px 9px;border-radius:999px}
+.card-actions{margin-top:auto;padding-top:22px;display:flex;gap:8px;position:relative;z-index:2}
+.card-actions .btn{padding:9px 13px;font-size:11px}
+.card-actions .details{background:#fff;border:1px solid var(--line)}
+.card-actions .details:hover{border-color:#BFBAB4}
+.card-actions .launch{background:#111;color:#fff}
+.card-actions .launch:hover{background:var(--orange)}
+.empty{display:none;padding:60px 20px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #D2CEC9;border-radius:18px}
+
+.guide{background:#111;color:#fff;max-width:none;padding:92px 44px;position:relative;overflow:hidden}
+.guide::before{content:"";position:absolute;right:-100px;top:-130px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(253,81,8,.46),transparent 68%)}
+.guide-inner{max-width:1180px;margin:0 auto;position:relative}
+.guide .eyebrow{color:#FF9A68}.guide .eyebrow::before{background:#FF9A68}
+.guide h2{font-size:clamp(34px,4vw,50px);line-height:1.08;letter-spacing:-1.7px;max-width:730px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+.step{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:18px;padding:24px;min-height:190px;backdrop-filter:blur(8px)}
+.step-num{font-size:12px;font-weight:800;color:#FF9A68;letter-spacing:1px}.step h3{font-size:18px;margin-top:12px}.step p{font-size:13px;color:#CFCFCF;margin-top:9px}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+.about-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow)}
+.about-card h3{font-size:20px;margin-bottom:10px}.about-card p{font-size:14px;color:var(--muted)}
+.about-list{list-style:none;margin-top:20px}.about-list li{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:12px;font-size:13px}.about-list b{min-width:112px;color:#111}
+
+footer{background:#000;color:#989898;padding:35px 44px;font-size:11px}
+.footer-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .pwc-logo img{background:#fff;border-radius:3px}
+footer .brand-label{border-color:#333;color:#888}
+
+.modal{position:fixed;inset:0;z-index:300;display:none}
+.modal.open{display:block}
+.modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.58);backdrop-filter:blur(7px);animation:fade .2s ease}
+.modal-panel{position:absolute;top:18px;right:18px;bottom:18px;width:min(860px,calc(100vw - 36px));background:#F8F8F6;border-radius:24px;overflow:auto;box-shadow:0 40px 120px rgba(0,0,0,.45);animation:panelIn .25s ease}
+@keyframes fade{from{opacity:0}}@keyframes panelIn{from{opacity:0;transform:translateX(28px)}}
+.modal-top{position:sticky;top:0;z-index:4;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;background:rgba(248,248,246,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.modal-top .mini-brand{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);font-weight:800}
+.close{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;font-size:22px;line-height:1}
+.close:hover{background:#111;color:#fff}
+.modal-body{padding:28px 34px 48px}
+.modal-hero{background:linear-gradient(120deg,#111 0%,#1E130E 74%,#54210A 100%);color:#fff;border-radius:20px;padding:32px;position:relative;overflow:hidden}
+.modal-hero::after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;right:-55px;top:-95px;background:radial-gradient(circle,rgba(253,81,8,.7),transparent 68%)}
+.modal-hero .card-icon{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.13)}
+.modal-hero .card-icon svg{stroke:#FF9A68}
+.modal-labels{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px;position:relative}.modal-labels .pill{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.13);color:#DDD}
+.modal-hero h2{font-size:clamp(31px,4vw,46px);line-height:1.02;letter-spacing:-1.8px;margin-top:18px;max-width:690px;position:relative}
+.modal-tagline{font-size:16px;color:#D7D7D7;margin-top:14px;max-width:650px;position:relative}
+.modal-actions{display:flex;gap:9px;margin-top:24px;position:relative;flex-wrap:wrap}.modal-actions .launch{background:var(--orange);color:#fff}.modal-actions .launch:hover{background:#FF6C2D}.modal-actions .copy-link{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff}
+.detail-block{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:16px}
+.detail-block h3{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--orange);margin-bottom:14px}
+.detail-block p{font-size:14px;color:#515151}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.list{list-style:none}.list li{font-size:13px;color:#444;padding:8px 0 8px 18px;position:relative;border-top:1px solid #F0EFED}.list li:first-child{border-top:0}.list li::before{content:"";position:absolute;left:1px;top:16px;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.numbered{counter-reset:item;list-style:none}.numbered li{counter-increment:item;font-size:13px;color:#444;padding:9px 0 9px 35px;position:relative;border-top:1px solid #F0EFED}.numbered li:first-child{border-top:0}.numbered li::before{content:counter(item);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:10px;font-weight:800}
+.flow{display:grid;grid-template-columns:repeat(var(--flow-cols),1fr);gap:8px;overflow:auto;padding-bottom:4px}
+.flow-step{min-width:132px;background:#FAF7F4;border:1px solid #EEE8E3;border-radius:14px;padding:15px;position:relative}
+.flow-step:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);z-index:2;color:var(--orange);font-weight:800}
+.flow-step b{display:block;font-size:12px}.flow-step span{display:block;font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+.prompts{display:grid;gap:9px}.prompt{border:1px solid var(--line);border-radius:14px;padding:14px 48px 14px 15px;background:#FBFBFA;font-size:12.5px;color:#333;position:relative}.prompt button{position:absolute;right:9px;top:9px;border:0;background:#fff;border:1px solid var(--line);width:30px;height:30px;border-radius:9px;cursor:pointer}.prompt button:hover{background:var(--orange-tint);color:var(--orange)}
+.guardrails{display:flex;gap:8px;flex-wrap:wrap}.guardrail{font-size:11px;font-weight:700;background:#FFF4EE;color:#8A350E;border:1px solid #FFD5C0;padding:7px 10px;border-radius:999px}
+.source-note{font-size:12px!important;color:#7A5A49!important;background:#FFF5EC;border-left:3px solid var(--orange);padding:12px 14px;border-radius:8px}
+.toast{position:fixed;left:50%;bottom:26px;z-index:500;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#111;color:#fff;padding:10px 14px;border-radius:999px;font-size:11px;font-weight:700;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  header{padding:0 22px}nav a:not(.nav-cta){display:none}
+  .hero{padding-left:24px;padding-right:24px}.hero-inner{grid-template-columns:1fr}.hero-visual{min-height:390px}.orbit{width:360px}
+  .section{padding:76px 24px}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.about{grid-template-columns:1fr}
+  .controls{align-items:stretch;flex-wrap:wrap}.filters{order:3;width:100%}.result-count{align-self:center}
+}
+@media(max-width:650px){
+  header{height:64px}.pwc-logo img{width:58px;height:39px}.brand-label{font-size:9px;letter-spacing:1.4px}.nav-cta{display:none}
+  .hero{padding-top:112px;padding-bottom:70px;min-height:auto}.hero-inner{gap:40px}h1{font-size:48px;letter-spacing:-2.2px}.hero-copy{font-size:16px}.hero-visual{min-height:320px}.orbit{width:290px}.orbit-item{width:46px;height:46px;border-radius:14px}.orbit-core{width:112px;height:112px}
+  .section{padding:65px 18px}.section-title{display:block}.section-title p{margin-top:12px}.grid{grid-template-columns:1fr}.card{min-height:310px}
+  .controls{top:72px}.search{min-width:100%}.result-count{display:none}
+  .guide{padding:68px 18px}.steps{gap:10px}.about-card{padding:22px}
+  footer{padding:30px 18px}.footer-inner{align-items:flex-start;flex-direction:column}
+  .modal-panel{top:8px;right:8px;bottom:8px;width:calc(100vw - 16px);border-radius:18px}.modal-body{padding:17px 14px 34px}.modal-hero{padding:24px 20px}.detail-grid{grid-template-columns:1fr}.detail-block{padding:19px}.flow{grid-template-columns:1fr!important}.flow-step::after{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.card,.orbit-item{transition:none;animation:none}.modal-backdrop,.modal-panel{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="pwc-logo" href="#top" aria-label="PwC AI Consulting Agent Directory home">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ4AAACeCAIAAABM5yQsAAAOnElEQVR4AeycC4xVxRmAz12DkVgkVIwPWlQSNAKRVYmJyRof4WHAWB8lboQqhVgWsbGAkeKjioYQENhKCxKDyhKlGNxiQ7OKmK5GqsZABQuYEAiPdAkJRMLDQGi6228562H23DnnzL3nzt0z9/43k8PMP//M/PN/M3PmzKzWdMivQj1Q48mvQj0gaCsUrOcJWkFbsR6o2I7JrBW0FeuBiu2YzFpBW7EeMOuYg1oyax2EZmayoDXzk4NagtZBaGYmC1ozPzmoJWgdhGZmsqA185ODWoLWQWhmJgtaMz85qNUjaB30k4MmC1oHoZmZLGjN/OSglqB1EJqZyYLWzE8OaglaB6GZmSxozfzkoJagdRCamcmC1sxPPaKVrlFBm85/GS4taDMMJ51pgjad/zJcWtBmGE460wRtOv9luLSgzTCcdKYJ2nT+y3BpQZthOOlMqx606fzkYGlB6yA0M5MFrZmfHNQStA5CMzNZ0Jr5yUEtQesgNDOTBa2ZnxzUErQOQjMzWdCa+clBrSLROtjTHjX5h5Oe1aDrnKDVeaW0srb9/5tVbytMuadj5zatvYJW65ZSCtsbn/b2tniHLYS9LblBg3NDa7XmClqtW0om7NjS2vHPZq9Pb6/GQvC83IQnvYv7eLqfoNV5pVSy49+3L/uDd3mpqutez8nTuV/MyQ0d0V16PiVoz/ui5LH2Dau9/2zunK8lr/q/p72fDKj51dMxFQvaGOeky2rb37FshndxukqiSp/xahoavb4/jcpHLmhxgpXQuXvq71masrnhD+Xq7om3W9DG+6fI3I6N6zq2N3ue57Fyljwc9XK//n3U7imwuFrRWj1AYCne8a9c3fTcCDthemPM7qmq0Xb8o6V93m8tBY4mcG7NrPk1L/7ZVpj4O5pIDNU3a9v2t//pNx3/brISWptyPx/oDbgm0e9lUKg6tO2rFnin2rxevUsfLvC8a4bVTJpdBmwmTVQX2s6zob+v6DwbMvFNoTo/eLmHnszIlMX2akLL2dDKRR4fJPS75IFt8M/qan45teQVF11hFaFt37Su85iepbhob8UUPOrVPN0Yk1/+rKpBe/z7jsUNtpZijnOnLDT5ICknYJfQpvFL+4KZnUtx+2nPRuA4d/yUNObZKFsVaDt3T/u2ev3rvH4WQu9hice5Nsgl1lkVaHODh1+w4rML/vg3K2HFZ7kx4xMdXX6FqkDbeUPCJYm9UH5uBi1WB1oDR1SeiqCtPKZdPRK0XY6ovH8EbeUx7eqRoO1yRAX909UVQdvliMr7pxi0hw4dWr58+UPnfnPnztU65cyZM999993Gcz8iJLVqGRFu3rx59uzZ9fX106ZNw+SCrKJr27dvX7NmzZIlS6iEGngSp56jR48WVFVplU3RYiX9h+iwYcMGDBgwffr0v577ffvtt6pBUP/ggw/GjRvXu3fvIUOG3HPuR4QkfaYGVTkmjr8YEHgHH1199dU55RdTys+ioKJ+Purnhp4YjLW33377woUL33vvvRUrVmAyg/bEiRMhzVDSxzlq1Ci6VltbO2HChFmzZlEJNfAkTj2XXXYZxr/11luYFCpehmQyWngwDKdOnUr/Ibpz507VrF69evlJYAD+3nvvfeCBB1paWnyh+qTP1ABgNFW5GieL5lgJGhoacBbewUcHDx5UdRLjFE/UCRQYiPnWMmjnzZsX6IQiWEgv7rrrLiz85JNPQrmhJMZPmTJl/PjxAA5l2U7q0fpzdNKkSYx5eDAM6a3WlIsuugg5DmLwAv6bb74hGRMAfPfdd4dGMVOH2XnzzTdTCc299NJLTU1NiVVpW2F4Mfm0WVohg0krp8shI1HDLf4UpxfHjh1DEgoPP/zw4sWL33zzzZCc+QBg/Jm4GIQKpknq0b766qu4GP8mVr17927mNDM1UTNQ+PLLLxnvqk8ZGczO4lgG1RJhiDz//PNEShJaW1vVeiA9evTo/Cnu64wcOfKjjz5au3btzJkzWWx8YeiJP2MWg5By+qQerfngghMDvFA7oDhjxoyglD/1g2TRkWeffVY7mYqr8MCBA0FBBg07BswOJGrkscce27Bhw5gxY3zh8ePH/Uj+E19t3LgxX25DokfLlGVV9AMrzMCBA6PaJuuZZ55ZtmwZqxCBCMkoZVXOmsZLy5fccsstFCTQIsV50d50001+lvkTlzU1NZnrJ2pefnnXf4fFQAdelP7YsWPpi/no/Oqrr6KqKq1cj/aRRx558ccfK8x1110X1Sob5ueee+6JJ56YfO5HhF3Mrl27IBRVJJCvXLnSjw8fPpyCBNqkeGNj48SJE/0swydvwUWLFhkqG6rdeuutnueh/M4770Rtl/r16zdnzhxzrtR2+PBh9WWExFLQoy2osQsvvFDVp5833HDDggUL1q9fr8rz40wyFrqQnOKEkDAxyYyP8n5iWa0Cq1FdXR1ZDBq2h0S0gX2Tr6bN1QqvuOKKIjqorSpeWAK0UQ3cf//9LLBRub6crYcfSfNkfCQ2VGj98+fP94swaPyI9hm8X7W5WuHgwYO18pILLaLF1scff/y2224jEhWam5ujsgzlLG68MgyVDdV4m/BKQpkpyyucSFTgQy4qSytnI+3XrM0trdAu2quuuoodWYzF6Te0fHAX9CEbY0yQxe7Bj2/dupVPAD+ufV5yySX5cg6h2Fvly4cOHVryDUF+K4HELlqaiR/XbD5ZTlErLlCcT+SgLC9I9jVB0iSS/9rbtm1bAGzv3r0xldCcNrd///6sRtTDa+LBBx9k3eLJwv7xxx+zYdQWsSG0jvaOO+6IsfvkyZMxX4ExBf0sTkv8iP984403+vTR/z87fIX8p/rxSu67774beJ+lPpSLgho4S1eTapwRQz1s+GH8xRdf8GT/zxqm6tiOW0dLJ+P7cPbs2XiFqFw+i/mgDHJ5QfJ9zJltIEmMcMDEGUKgxnZXfRFi2J49e4Lc/AhrRr4wOxLraC11lQ0OLIPKWfSeeuqp0GdYkKuN8CJQF3NqWLVqlaoJ2n379qmSUJyT4ZAkU8lyoD3//tN1vSAeQQWrV69WNzhgZrkDRqCQGHnllVeCg0MsfP311xMXmMQ6M6VQDrQx2+BLL72U/WShHmEh5TohKMV2lG/oIGkS4YpNXcxJ8moMFWTMXXnllSFhKMnUD0mykywH2pjeMlHYT8YoaLM46grkbFML/aLgFp0rtqAGZrx2ZICWygM1beTrr7/WyrMgtI6Wl2JMP/PnSoyyn8UZAieUfpwnm2TONYkYBuzhIj1QZusUfMUGQj/CsEs8OcIYXzmDT+to+ZiL6ba6kYlRU7PU21D2PnxUqLmJ8RdeeEF9SS9ZsiT4is0vO2jQoHyhKvn88895O6iS7MSto6XzMb298cYbY3ITs9j7JOqoCtz5q69YTrDZfKkKoTiXP/HXi2ySP/zww1CpjCTtouWt1qL7Oym/85wPxMwYXyfmyUWy+XrOHhhj1L8GofXEw33Ajxo1KsYGstjQ8YVNxCRwDFK2WW4X7Zo1a6LOEFhLR48ebeIOrQ7nsfX19dqsKOHLL78cZHG1rp5OBPL8CJ/L+cKQ5L777mPchIT5SaByPrV06dL8LBsSi2jhqp71hKwnq4i9cVAJU5YpFSQTI3yAcZHgq7HGmvuXVmjLLxj1pPLa2lq+oLTnUwgBz0AcMmQIvTZZqKIaKkhuC+3y5ctjtkg4q9AbbLVXzLnEtVTVV+N8z7AUF+TfRx99lDVGrUQb54PqzjvvpOOMaXbOvNeJsE1DCPiSX09pbVCFJUbLu4QXz7hx42L+MoE7kDQ3rLDhg0ftQ0Hx1157raCPJSpndXn//feJJAaOt+g4Y5ptPO91IryJESYWtKGQFu2OHTs4QGBszp07lzXH/0PiqK0TL8j169cX+rkS6javq0LZBDVwy6Y9nQgUoiIsy1zSYX+Ugrn8+uuvN1dOo5kWLbsk/MXY5Bm/5jQ0NPCNW5xn1R5OnjxZTZrHuTRNM93ZjX/66acjR440bzGkyfEI48Nw+xYqW0QyLdr4JhnmOBTqbW1tfIMy9uP1E3N37dqVqKNVYBl/++23OWDS5hoKWZk3bdrE1zCQDIvw0YUyewuupdeuXcv4SGmDYbuopUXLKOZQgmWWwPbED8TpP/J169bhUJbQQqEyJhgQoUDl8Usxp76hIkGSsgVtnXBNVGAHx/UfvaNONnSYmq+JkKNpFFpbW1Fmb1Gq1vPbipKkRcvVDXtdllkCS40fiNN/5JAorksUZ0CEApVHdcOX01aoSJDEGF+nJE9mHhViD9i2bNly+vRpJiUrE+HIkSMkEbIFQaGc0zTUtbRoQ9VVYRLMBEYVKxOBRZskocddUQVoe9zHPWSAoO0hx9tvVtDa93EPtSBoe8jx9psVtPZ93EMtCNoecrz9Zo3QchQQZUkWdvlRtlW5PAEtt8fcUql/TBTyF6ctXAxwh8WtZChLkj3rAT1aOE2bNi2Xy3F7zC0VV81RVvrXA9xh9e3bF32ugKI0RV5mD+jRnjp1ijNSnSkJstD/ISxBW7JtekCPlhZHjBgxtsAfVwXXXnstZSVkwQN6tJyFLl269C8F/pqbm9NciGbBHZVkgx4tPeS8u4ggG2Zcl5EQiTYj9okZRXtA0BbtuqwXFLRZJ1S0fYK2aNdlvaCgtUMoA7UK2gxAsGOCoLXj1wzUKmgzAMGOCYLWjl8zUKugzQAEOyYIWjt+zUCtgjYDEOyYIGjt+DUDtTqBNgN+ctAEQesgNDOTBa2ZnxzUErQOQjMzWdCa+clBLUHrIDQzkwWtmZ8c1BK0DkIzM1nQmvnJCa3uRgra7v6ooJSgrSCY3bsiaLv7o4JSgraCYHbviqDt7o8KSgnaCoLZvSuCtrs/KiglaCsIZveuCNru/jifcj4maJ1HGNUBQRvlGeflgtZ5hFEdELRRnnFeLmidRxjVAUEb5Rnn5YLWeYRRHRC0UZ5xXl4mtM77ycEOCFoHoZmZLGjN/OSg1v8BAAD//6CQW3kAAAAGSURBVAMAncro2+LWMzkAAAAASUVORK5CYII=" alt="PwC logo">
+    <span class="brand-label">AI Agent Directory</span>
+  </a>
+  <nav aria-label="Primary navigation">
+    <a href="#directory">Directory</a>
+    <a href="#how-to-use">How to use</a>
+    <a href="#about">About</a>
+    <a class="nav-cta" href="#directory">Explore agents</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow reveal">Internal PwC resource</div>
+      <h1 class="reveal">AI consulting agents for the <span>moments that matter</span></h1>
+      <p class="hero-copy reveal">A focused directory of seven agents built to support high-stakes communication, meeting preparation, workshop design, storytelling, client intelligence, prototyping, and calendar productivity</p>
+      <div class="hero-actions reveal">
+        <a class="btn primary" href="#directory">Browse the directory <span aria-hidden="true">↓</span></a>
+        <a class="btn secondary" href="#how-to-use">See how to get started</a>
+      </div>
+      <div class="hero-meta reveal">
+        <div class="metric"><strong>7</strong><span>Agents</span></div>
+        <div class="metric"><strong>3</strong><span>Platforms</span></div>
+        <div class="metric"><strong>1</strong><span>Directory</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal" aria-hidden="true">
+      <div class="orbit">
+        <div class="orbit-core"><svg viewBox="0 0 48 48"><path d="M14 13h20v22H14z"/><path d="M19 9v8M29 9v8M19 24h10M19 29h7"/></svg></div>
+        <div class="orbit-item"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></div>
+        <div class="orbit-item"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></div>
+        <div class="orbit-item"><svg viewBox="0 0 24 24"><path d="M3 12h6l3-7 4 14 2-7h3"/></svg></div>
+        <div class="orbit-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+        <div class="orbit-item"><svg viewBox="0 0 24 24"><path d="M4 18V8l8-4 8 4v10l-8 3zM8 10h8M8 14h5"/></svg></div>
+        <div class="orbit-item"><svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V5M19 19v-7"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="directory" class="section">
+  <div class="section-title reveal">
+    <div><div class="eyebrow">Agent directory</div><h2>Find the right agent for the task</h2></div>
+    <p>Search by agent name or use case, then open a profile for usage guidance, example prompts, guardrails, and the direct launch link</p>
+  </div>
+  <div class="controls reveal">
+    <label class="search" aria-label="Search agents">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="searchInput" type="search" placeholder="Search agents or use cases" autocomplete="off">
+    </label>
+    <div id="filters" class="filters" aria-label="Filter by category"></div>
+    <div id="resultCount" class="result-count"></div>
+  </div>
+  <div id="agentGrid" class="grid"></div>
+  <div id="emptyState" class="empty">No agents match your search</div>
+</section>
+
+<section id="how-to-use" class="guide">
+  <div class="guide-inner">
+    <div class="eyebrow reveal">A simple starting pattern</div>
+    <h2 class="reveal">Good inputs produce useful outputs</h2>
+    <div class="steps">
+      <article class="step reveal"><span class="step-num">01</span><h3>Choose the task</h3><p>Select the agent designed for the job rather than asking a general assistant to cover every step</p></article>
+      <article class="step reveal"><span class="step-num">02</span><h3>Provide the context</h3><p>Share the audience, objective, source material, constraints, decision needed, and expected output</p></article>
+      <article class="step reveal"><span class="step-num">03</span><h3>Review before use</h3><p>Validate facts, assumptions, commitments, tone, and sensitive content before sharing or acting</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section about">
+  <div class="section-title reveal" style="display:block;margin-bottom:0">
+    <div class="eyebrow">About this directory</div>
+    <h2>Designed for internal discovery and reuse</h2>
+    <p style="margin-top:18px">The directory translates the attached AI Consulting Agents presentation into a searchable, self-contained browser experience</p>
+  </div>
+  <div class="about-card reveal">
+    <h3>Directory notes</h3>
+    <p>Descriptions, usage guidance, prompts, and guardrails are based on the source deck. Launch links are extracted from its embedded “Try it out” links</p>
+    <ul class="about-list">
+      <li><b>Scope</b><span>Seven agents with active links in the overview</span></li>
+      <li><b>Detailed profiles</b><span>Six agents have dedicated pages in the deck</span></li>
+      <li><b>Source-limited profile</b><span>Client Account Intelligence is represented using the overview content only</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <a class="pwc-logo" href="#top"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ4AAACeCAIAAABM5yQsAAAOnElEQVR4AeycC4xVxRmAz12DkVgkVIwPWlQSNAKRVYmJyRof4WHAWB8lboQqhVgWsbGAkeKjioYQENhKCxKDyhKlGNxiQ7OKmK5GqsZABQuYEAiPdAkJRMLDQGi6228562H23DnnzL3nzt0z9/43k8PMP//M/PN/M3PmzKzWdMivQj1Q48mvQj0gaCsUrOcJWkFbsR6o2I7JrBW0FeuBiu2YzFpBW7EeMOuYg1oyax2EZmayoDXzk4NagtZBaGYmC1ozPzmoJWgdhGZmsqA185ODWoLWQWhmJgtaMz85qNUjaB30k4MmC1oHoZmZLGjN/OSglqB1EJqZyYLWzE8OaglaB6GZmSxozfzkoJagdRCamcmC1sxPPaKVrlFBm85/GS4taDMMJ51pgjad/zJcWtBmGE460wRtOv9luLSgzTCcdKYJ2nT+y3BpQZthOOlMqx606fzkYGlB6yA0M5MFrZmfHNQStA5CMzNZ0Jr5yUEtQesgNDOTBa2ZnxzUErQOQjMzWdCa+clBrSLROtjTHjX5h5Oe1aDrnKDVeaW0srb9/5tVbytMuadj5zatvYJW65ZSCtsbn/b2tniHLYS9LblBg3NDa7XmClqtW0om7NjS2vHPZq9Pb6/GQvC83IQnvYv7eLqfoNV5pVSy49+3L/uDd3mpqutez8nTuV/MyQ0d0V16PiVoz/ui5LH2Dau9/2zunK8lr/q/p72fDKj51dMxFQvaGOeky2rb37FshndxukqiSp/xahoavb4/jcpHLmhxgpXQuXvq71masrnhD+Xq7om3W9DG+6fI3I6N6zq2N3ue57Fyljwc9XK//n3U7imwuFrRWj1AYCne8a9c3fTcCDthemPM7qmq0Xb8o6V93m8tBY4mcG7NrPk1L/7ZVpj4O5pIDNU3a9v2t//pNx3/brISWptyPx/oDbgm0e9lUKg6tO2rFnin2rxevUsfLvC8a4bVTJpdBmwmTVQX2s6zob+v6DwbMvFNoTo/eLmHnszIlMX2akLL2dDKRR4fJPS75IFt8M/qan45teQVF11hFaFt37Su85iepbhob8UUPOrVPN0Yk1/+rKpBe/z7jsUNtpZijnOnLDT5ICknYJfQpvFL+4KZnUtx+2nPRuA4d/yUNObZKFsVaDt3T/u2ev3rvH4WQu9hice5Nsgl1lkVaHODh1+w4rML/vg3K2HFZ7kx4xMdXX6FqkDbeUPCJYm9UH5uBi1WB1oDR1SeiqCtPKZdPRK0XY6ovH8EbeUx7eqRoO1yRAX909UVQdvliMr7pxi0hw4dWr58+UPnfnPnztU65cyZM999993Gcz8iJLVqGRFu3rx59uzZ9fX106ZNw+SCrKJr27dvX7NmzZIlS6iEGngSp56jR48WVFVplU3RYiX9h+iwYcMGDBgwffr0v577ffvtt6pBUP/ggw/GjRvXu3fvIUOG3HPuR4QkfaYGVTkmjr8YEHgHH1199dU55RdTys+ioKJ+Purnhp4YjLW33377woUL33vvvRUrVmAyg/bEiRMhzVDSxzlq1Ci6VltbO2HChFmzZlEJNfAkTj2XXXYZxr/11luYFCpehmQyWngwDKdOnUr/Ibpz507VrF69evlJYAD+3nvvfeCBB1paWnyh+qTP1ABgNFW5GieL5lgJGhoacBbewUcHDx5UdRLjFE/UCRQYiPnWMmjnzZsX6IQiWEgv7rrrLiz85JNPQrmhJMZPmTJl/PjxAA5l2U7q0fpzdNKkSYx5eDAM6a3WlIsuugg5DmLwAv6bb74hGRMAfPfdd4dGMVOH2XnzzTdTCc299NJLTU1NiVVpW2F4Mfm0WVohg0krp8shI1HDLf4UpxfHjh1DEgoPP/zw4sWL33zzzZCc+QBg/Jm4GIQKpknq0b766qu4GP8mVr17927mNDM1UTNQ+PLLLxnvqk8ZGczO4lgG1RJhiDz//PNEShJaW1vVeiA9evTo/Cnu64wcOfKjjz5au3btzJkzWWx8YeiJP2MWg5By+qQerfngghMDvFA7oDhjxoyglD/1g2TRkWeffVY7mYqr8MCBA0FBBg07BswOJGrkscce27Bhw5gxY3zh8ePH/Uj+E19t3LgxX25DokfLlGVV9AMrzMCBA6PaJuuZZ55ZtmwZqxCBCMkoZVXOmsZLy5fccsstFCTQIsV50d50001+lvkTlzU1NZnrJ2pefnnXf4fFQAdelP7YsWPpi/no/Oqrr6KqKq1cj/aRRx558ccfK8x1110X1Sob5ueee+6JJ56YfO5HhF3Mrl27IBRVJJCvXLnSjw8fPpyCBNqkeGNj48SJE/0swydvwUWLFhkqG6rdeuutnueh/M4770Rtl/r16zdnzhxzrtR2+PBh9WWExFLQoy2osQsvvFDVp5833HDDggUL1q9fr8rz40wyFrqQnOKEkDAxyYyP8n5iWa0Cq1FdXR1ZDBq2h0S0gX2Tr6bN1QqvuOKKIjqorSpeWAK0UQ3cf//9LLBRub6crYcfSfNkfCQ2VGj98+fP94swaPyI9hm8X7W5WuHgwYO18pILLaLF1scff/y2224jEhWam5ujsgzlLG68MgyVDdV4m/BKQpkpyyucSFTgQy4qSytnI+3XrM0trdAu2quuuoodWYzF6Te0fHAX9CEbY0yQxe7Bj2/dupVPAD+ufV5yySX5cg6h2Fvly4cOHVryDUF+K4HELlqaiR/XbD5ZTlErLlCcT+SgLC9I9jVB0iSS/9rbtm1bAGzv3r0xldCcNrd///6sRtTDa+LBBx9k3eLJwv7xxx+zYdQWsSG0jvaOO+6IsfvkyZMxX4ExBf0sTkv8iP984403+vTR/z87fIX8p/rxSu67774beJ+lPpSLgho4S1eTapwRQz1s+GH8xRdf8GT/zxqm6tiOW0dLJ+P7cPbs2XiFqFw+i/mgDHJ5QfJ9zJltIEmMcMDEGUKgxnZXfRFi2J49e4Lc/AhrRr4wOxLraC11lQ0OLIPKWfSeeuqp0GdYkKuN8CJQF3NqWLVqlaoJ2n379qmSUJyT4ZAkU8lyoD3//tN1vSAeQQWrV69WNzhgZrkDRqCQGHnllVeCg0MsfP311xMXmMQ6M6VQDrQx2+BLL72U/WShHmEh5TohKMV2lG/oIGkS4YpNXcxJ8moMFWTMXXnllSFhKMnUD0mykywH2pjeMlHYT8YoaLM46grkbFML/aLgFp0rtqAGZrx2ZICWygM1beTrr7/WyrMgtI6Wl2JMP/PnSoyyn8UZAieUfpwnm2TONYkYBuzhIj1QZusUfMUGQj/CsEs8OcIYXzmDT+to+ZiL6ba6kYlRU7PU21D2PnxUqLmJ8RdeeEF9SS9ZsiT4is0vO2jQoHyhKvn88895O6iS7MSto6XzMb298cYbY3ITs9j7JOqoCtz5q69YTrDZfKkKoTiXP/HXi2ySP/zww1CpjCTtouWt1qL7Oym/85wPxMwYXyfmyUWy+XrOHhhj1L8GofXEw33Ajxo1KsYGstjQ8YVNxCRwDFK2WW4X7Zo1a6LOEFhLR48ebeIOrQ7nsfX19dqsKOHLL78cZHG1rp5OBPL8CJ/L+cKQ5L777mPchIT5SaByPrV06dL8LBsSi2jhqp71hKwnq4i9cVAJU5YpFSQTI3yAcZHgq7HGmvuXVmjLLxj1pPLa2lq+oLTnUwgBz0AcMmQIvTZZqKIaKkhuC+3y5ctjtkg4q9AbbLVXzLnEtVTVV+N8z7AUF+TfRx99lDVGrUQb54PqzjvvpOOMaXbOvNeJsE1DCPiSX09pbVCFJUbLu4QXz7hx42L+MoE7kDQ3rLDhg0ftQ0Hx1157raCPJSpndXn//feJJAaOt+g4Y5ptPO91IryJESYWtKGQFu2OHTs4QGBszp07lzXH/0PiqK0TL8j169cX+rkS6javq0LZBDVwy6Y9nQgUoiIsy1zSYX+Ugrn8+uuvN1dOo5kWLbsk/MXY5Bm/5jQ0NPCNW5xn1R5OnjxZTZrHuTRNM93ZjX/66acjR440bzGkyfEI48Nw+xYqW0QyLdr4JhnmOBTqbW1tfIMy9uP1E3N37dqVqKNVYBl/++23OWDS5hoKWZk3bdrE1zCQDIvw0YUyewuupdeuXcv4SGmDYbuopUXLKOZQgmWWwPbED8TpP/J169bhUJbQQqEyJhgQoUDl8Usxp76hIkGSsgVtnXBNVGAHx/UfvaNONnSYmq+JkKNpFFpbW1Fmb1Gq1vPbipKkRcvVDXtdllkCS40fiNN/5JAorksUZ0CEApVHdcOX01aoSJDEGF+nJE9mHhViD9i2bNly+vRpJiUrE+HIkSMkEbIFQaGc0zTUtbRoQ9VVYRLMBEYVKxOBRZskocddUQVoe9zHPWSAoO0hx9tvVtDa93EPtSBoe8jx9psVtPZ93EMtCNoecrz9Zo3QchQQZUkWdvlRtlW5PAEtt8fcUql/TBTyF6ctXAxwh8WtZChLkj3rAT1aOE2bNi2Xy3F7zC0VV81RVvrXA9xh9e3bF32ugKI0RV5mD+jRnjp1ijNSnSkJstD/ISxBW7JtekCPlhZHjBgxtsAfVwXXXnstZSVkwQN6tJyFLl269C8F/pqbm9NciGbBHZVkgx4tPeS8u4ggG2Zcl5EQiTYj9okZRXtA0BbtuqwXFLRZJ1S0fYK2aNdlvaCgtUMoA7UK2gxAsGOCoLXj1wzUKmgzAMGOCYLWjl8zUKugzQAEOyYIWjt+zUCtgjYDEOyYIGjt+DUDtTqBNgN+ctAEQesgNDOTBa2ZnxzUErQOQjMzWdCa+clBLUHrIDQzkwWtmZ8c1BK0DkIzM1nQmvnJCa3uRgra7v6ooJSgrSCY3bsiaLv7o4JSgraCYHbviqDt7o8KSgnaCoLZvSuCtrs/KiglaCsIZveuCNru/jifcj4maJ1HGNUBQRvlGeflgtZ5hFEdELRRnnFeLmidRxjVAUEb5Rnn5YLWeYRRHRC0UZ5xXl4mtM77ycEOCFoHoZmZLGjN/OSg1v8BAAD//6CQW3kAAAAGSURBVAMAncro2+LWMzkAAAAASUVORK5CYII=" alt="PwC logo"><span class="brand-label">AI Agent Directory</span></a>
+    <span>Internal use only · AI Consulting Agents · June 2026</span>
+  </div>
+</footer>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" data-close="true"></div>
+  <div class="modal-panel">
+    <div class="modal-top"><span class="mini-brand">AI Consulting Agent Profile</span><button class="close" type="button" aria-label="Close profile" data-close="true">×</button></div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const agents=[{"id":"high-stakes","name":"High-Stakes Communications Studio","shortName":"High-Stakes Communications","category":"Communication","platform":"ChatGPT","status":"V1 available","tagline":"Senior, concise, risk-aware communication for client and internal key moments","summary":"Draft, sharpen, and de-risk important client communications","url":"https://chatgpt.com/g/g-6a4ce1d24d6881a4b21ca34e69bf9c26-high-stakes-communications-studio","icon":"message-shield","what":["Drafts and improves emails, Teams messages, memos, talking points, and follow-ups","Turns rough notes into clear, senior, action-oriented messages","Supports client-facing, internal PwC, and hybrid communications","Reduces weak asks, overcommitment, blame language, and AI-sounding tone"],"best":["Client follow-ups after meetings and workshops","Sponsor updates and steering committee messages","Escalations, dependency reminders, and scope-reset notes","Internal partner updates and staffing asks","Risk, legal, and quality review notes"],"how":["Paste your draft, bullets, or situation context","State audience, relationship, objective, tone, and decision needed","Ask for the output you need: rewrite, new draft, firmer version, shorter version, or talking points"],"prompts":["Rewrite this to sound senior, concise, and action-oriented. Keep the relationship intact","Draft a calm but firm escalation from the facts below. No blame, no overpromising","Red-team this draft for tone, risk, unclear asks, and written-record exposure"],"guardrails":["No invented facts or commitments","Facts separated from assumptions","Written as if it may be forwarded"],"tags":["Client follow-ups","Sponsor updates"],"group":"Content & communication"},{"id":"storyline","name":"Slide Storyline & Deck Builder","shortName":"Slide Storyline & Deck Builder","category":"Storytelling","platform":"ChatGPT","status":"V1 available","tagline":"A consulting storyline engine and slide-deck generator","summary":"Define the storyline, write slide titles, suggest page structures, and translate raw input into key messages","url":"https://chatgpt.com/g/g-6a4d1017102c81a4b44bc8cae3645d85-slide-storyline-deck-builder","icon":"slides","flow":[["Inputs","Notes, transcripts, RFPs, data, draft decks"],["Storyline","Argument, answer, decision path"],["Storyboard","Action titles, visuals, evidence per slide"],["PwC-template-ready content","Layout guidance, build notes, QA checks"]],"note":"Can also be used to review existing decks for logic gaps, duplication, overloaded slides, and unclear decision asks","best":["Executive presentations","Steering committee updates","Proposal and pursuit decks","Workshop readouts","Strategy POVs and thought leadership","Diagnostics, roadmaps, and business cases"],"how":["State topic, audience, objective, slide count, and decision needed","Upload notes, sources, transcripts, or an existing deck","Ask for the storyline and storyboard first","Build in the PwC template and validate before sharing"],"prompts":["Turn these notes into a 12-slide executive storyline with action titles and evidence needed","Review this deck for logic gaps, weak titles, duplication, and unclear asks","Rewrite these slide titles so they state the message, not the topic"],"guardrails":["Story first, layout second","One clear job per slide","Titles state the message","Visuals clarify, not decorate","Use PwC template rules","No invented data or benchmarks"],"tags":["Executive decks","Deck review"],"group":"Content & communication"},{"id":"meeting-machine","name":"Meeting Machine","shortName":"Meeting Machine","category":"Meetings","platform":"Microsoft 365","status":"V1 available","tagline":"Context-aware preparation for client, partner, and project meetings that matter","summary":"Create meeting briefs, discovery questions, agendas, action logs, follow-up emails, and opportunity summaries","url":"https://m365.cloud.microsoft/chat/?titleId=T_217c0463-5a6b-8eb3-076b-9f1a9cdff336&source=embedded-builder","icon":"calendar-spark","flow":[["Meeting selected","Invite, agenda, attendees"],["Context scan","Emails, Teams, documents, prior recaps"],["Open loops","Actions, commitments, decisions, risks"],["Prep pack","Talking points, questions, sensitivities"],["Follow-up","Recap, actions, next steps"]],"what":["Prepares concise meeting briefs using available Microsoft 365 context","Summarises relevant emails, Teams chats, notes, and documents","Identifies open loops, unresolved asks, commitments, and risks","Creates talking points, questions to ask, and suggested stance","Drafts follow-ups with decisions, actions, owners, and next steps"],"best":["Client meetings where recent context matters","Partner, director, sponsor, and steering committee preparation","Proposal, BD, escalation, and governance discussions","Meetings with unclear actions or unresolved decisions","Follow-ups after client calls, workshops, and internal alignment"],"how":["Ask it to prepare you for your next or selected meeting","State the outcome you want, or let it infer from available context","Ask for quick prep, deep prep, open loops, talking points, or a follow-up email"],"prompts":["Prepare me for my next client meeting. Summarise recent context, open loops, likely concerns, talking points, and what I should clarify","Find open actions and unresolved decisions before my 3pm meeting with [name/team]","Draft a concise follow-up email with outcomes, actions, owners, deadlines, and next steps"],"guardrails":["Context only where available","No invented commitments","Facts separated from interpretation","Sensitive meetings handled conservatively","Follow-ups drafted, not sent"],"tags":["Meeting briefs","Follow-ups"],"group":"Meetings & productivity"},{"id":"workshop-designer","name":"Workshop Designer","shortName":"Workshop Designer","category":"Workshops","platform":"ChatGPT","status":"V1 available","tagline":"Turns workshop descriptions into agendas, Lucid board setups, and facilitation packs","summary":"Design high-impact client workshops with clear objectives, agendas, exercises, breakout flows, facilitation guides, decision points, and expected outputs","url":"https://chatgpt.com/g/g-6a588cbb974081a4b655fa8a6a6251d5-workshop-designer","icon":"workshop","flow":[["Workshop brief","Objective, audience, outputs, format"],["Workshop architecture","Flow, timing, exercises, decisions"],["Lucid setup","Frames, breakouts, synthesis zones"],["Lucid Visual Activities","Feedback, voting, ranking, alignment"],["Output pack","Pre-read, notes, synthesis plan"]],"what":["Designs client and internal workshops backwards from expected outputs","Creates agendas, exercises, facilitation notes, and participant instructions","Builds Lucid boards with frames, breakouts, synthesis zones, and Visual Activities","Adapts proven patterns from past agendas and Lucid examples","Turns vague workshop ideas into decision-oriented working sessions"],"best":["Client discovery, ideation, prioritisation, and roadmap workshops","AI use case, asset packaging, demo feedback, and operating model sessions","Senior stakeholder alignment and decision workshops","Virtual, hybrid, and face-to-face workshop design","Post-workshop synthesis into actions, decisions, and slide outputs"],"how":["Provide objective, outputs, audience, duration, format, and starting point","Paste past agendas, Lucid board examples, or workshop materials if useful","Ask for the desired output: agenda, Lucid setup, guide, pre-read, or synthesis plan"],"prompts":["Design a 2-hour virtual client workshop to prioritise AI use cases. Outputs: shortlist, scoring criteria, owners, next steps. Include Lucid setup and Visual Activities","Adapt this past workshop agenda for a 3-hour face-to-face client session. Make it more decision-oriented and practical","Turn this rough workshop idea into expected outputs, agenda, exercises, facilitator notes, and post-workshop synthesis plan"],"guardrails":["Outputs first, activities second","Use Visual Activities where they add engagement","No brainstorming without convergence","Flag timing risks","Define synthesis"],"tags":["Agendas","Lucid boards"],"group":"Workshops & demos"},{"id":"client-intelligence","name":"Client Account Intelligence","shortName":"Client Account Intelligence","category":"Intelligence","platform":"ChatPwC","status":"Available","tagline":"Connected client intelligence across multiple data sources","summary":"Obtain client insights across 15+ data source AI agents, including Connected Source, Salesforce, SEC Edgar, and web search","url":"https://eu.chat.pwc.com/c/new?agent_id=agent_kZqcv2dFYzxWpMMKpsU3g","icon":"intelligence","sourceLimited":true,"what":["Obtains client insights across 15+ data source AI agents","Uses sources listed in the deck, including Connected Source, Salesforce, SEC Edgar, and web search"],"guardrails":["The source deck includes an overview description and launch link, but no detailed profile page"],"tags":["15+ data sources","Client insights"],"group":"Intelligence"},{"id":"demo-generator","name":"Demo Generator Studio","shortName":"Demo Generator Studio","category":"Prototyping","platform":"ChatPwC","status":"V1 available","tagline":"Turns use cases into interactive artifacts clients can see, test, and react to","summary":"Create client-specific demos, mockups, prototypes, product walkthroughs, AI use-case showcases, sample data, demo scripts, and pilot concepts","url":"https://eu.chat.pwc.com/c/new?agent_id=agent_4j6vJyBAKC-u0OUJ1ndnR","icon":"prototype","flow":[["Use case input","Client problem, audience, persona, workflow"],["Demo concept","What the demo must prove"],["Storyboard","Screens, data, interactions, proof moment"],["Browser artifact","Clickable prototype in ChatPwC"],["Pilot bridge","Talk track and next-step proposal"]],"what":["Converts rough AI, digital, or transformation use cases into demo concepts","Builds browser-based interactive prototypes in ChatPwC using Claude Artifacts","Creates realistic fake data, user journeys, screen flows, and talk tracks","Helps turn abstract ideas into pilot-ready client conversations"],"best":["AI agent and assistant demos","Proposal and pursuit prototypes","Client workshop showcases","Executive ‘show me what this could look like’ moments","Dashboard, cockpit, and automation mockups","Use-case prioritization and pilot shaping"],"how":["Provide the client problem, audience, persona, and workflow","Ask for demo concepts before code","Approve the storyboard before building","Use fake data and label what is illustrative","End with a talk track and pilot bridge"],"prompts":["Turn this rough AI use case into three demo concepts with audience, workflow, screens, proof moment, and pilot bridge","Create a storyboard for an interactive client demo before writing code","Build a browser-based artifact using realistic fake data. Keep it PwC-style, simple, and suitable for a 5-minute walkthrough"],"guardrails":["Story first, code second","One proof point per demo","Fake data unless approved","No production-readiness claims","Human review for sensitive flows","Bridge to a pilot or next step"],"tags":["Prototypes","Pilot concepts"],"group":"Workshops & demos"},{"id":"calendar-triage","name":"Calendar Triage","shortName":"Calendar Triage","category":"Productivity","platform":"ChatPwC","status":"V1 available","tagline":"Protects focus time by identifying meetings to keep, prepare for, shorten, delegate, move, or clarify","summary":"Review your Outlook calendar to identify meetings to keep, prepare for, shorten, delegate, move, clarify, or decline, while avoiding risky calendar changes","url":"https://eu.chat.pwc.com/c/new?agent_id=agent_Qnmg0CZQY4pROZksgWzt2","icon":"calendar-check","flow":[["Calendar window","Next 7 days or selected period"],["Meeting scan","Invite, attendees, role, recurrence, agenda"],["Triage logic","Priority, sensitivity, value, delegability"],["Action plan","Keep, prepare, shorten, delegate, move"],["Draft messages","Polite notes for changes or follow-ups"]],"what":["Reviews Outlook calendar entries and highlights where time can be recovered","Classifies meetings to keep, prepare for, shorten, delegate, move, clarify, or decline","Flags overloaded days, back-to-back risks, missing focus time, and recurring meeting drag","Protects client, partner, proposal, steering, escalation, and senior stakeholder meetings","Drafts messages to move, delegate, shorten, or clarify flagged meetings"],"best":["Weekly calendar clean-up before the week starts","Protecting focus time for client delivery, proposals, and asset development","Reviewing recurring meetings that may no longer need attendance","Identifying meetings to delegate or shorten","Preparing for high-value meetings while reducing low-value calendar load"],"how":["Ask it to triage your next 7 days, this week, or a selected date range","Share priorities, protected focus time, or non-negotiables if relevant","Review recommendations and approve any messages or calendar changes manually"],"prompts":["Triage my next 7 days. Protect time for client delivery and proposal work. Show what to keep, shorten, delegate, move, or clarify","Review my recurring meetings and flag what looks low-value, duplicative, too long, or delegable","Help me create two 2-hour focus blocks this week and draft messages for flagged meetings"],"guardrails":["Verify date range first","No automatic calendar changes","Be conservative with sensitive meetings","Do not cancel client or partner meetings without explicit confirmation"],"tags":["Focus time","Calendar triage"],"group":"Meetings & productivity"}];
+const icons={
+  "message-shield":'<svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/><path d="m14 9 2 2 4-4"/></svg>',
+  slides:'<svg viewBox="0 0 24 24"><path d="M4 4h16v13H4zM8 21h8M12 17v4"/><path d="M8 9h3v4H8zM13 7h3v6h-3z"/></svg>',
+  "calendar-spark":'<svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 2v4M16 2v4M5 9h14"/><path d="m12 12 .7 1.6 1.8.2-1.4 1.2.4 1.8-1.5-.9-1.5.9.4-1.8-1.4-1.2 1.8-.2z"/></svg>',
+  workshop:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/><path d="M7 9h4M7 12h7M16 8v5"/></svg>',
+  intelligence:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/></svg>',
+  prototype:'<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h16"/><path d="m10 13 4 2.5-4 2.5z"/></svg>',
+  "calendar-check":'<svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 2v4M16 2v4M5 9h14"/><path d="m9 14 2 2 4-4"/></svg>'
+};
+let activeCategory='All';
+const grid=document.getElementById('agentGrid');
+const search=document.getElementById('searchInput');
+const filters=document.getElementById('filters');
+const resultCount=document.getElementById('resultCount');
+const emptyState=document.getElementById('emptyState');
+const modal=document.getElementById('modal');
+const modalBody=document.getElementById('modalBody');
+const toast=document.getElementById('toast');
+let lastFocus=null;
+
+function esc(s=''){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function slugText(a){return [a.name,a.category,a.platform,a.tagline,a.summary,...(a.what||[]),...(a.best||[])].join(' ').toLowerCase()}
+function topUseCases(a){return (a.best||a.what||[]).slice(0,2)}
+function renderFilters(){
+  const cats=['All',...new Set(agents.map(a=>a.group))];
+  filters.innerHTML=cats.map(c=>`<button type="button" class="filter ${c===activeCategory?'active':''}" data-category="${esc(c)}">${esc(c)}</button>`).join('');
+}
+function cardHTML(a){
+  const tags=[a.platform,...(a.tags||[])].slice(0,3);
+  return `<article class="card" data-id="${a.id}">
+    <div class="card-head"><div class="card-icon">${icons[a.icon]}</div><span class="status">${esc(a.status)}</span></div>
+    <div class="card-kicker">${esc(a.category)} · ${esc(a.platform)}</div>
+    <h3>${esc(a.name)}</h3>
+    <p class="card-summary">${esc(a.summary)}</p>
+    <div class="card-tags">${tags.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>
+    <div class="card-actions">
+      <button class="btn details" type="button" data-details="${a.id}">View profile</button>
+      <a class="btn launch" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">Try it out ↗</a>
+    </div>
+  </article>`
+}
+function renderCards(){
+  const q=search.value.trim().toLowerCase();
+  const filtered=agents.filter(a=>(activeCategory==='All'||a.group===activeCategory)&&(!q||slugText(a).includes(q)));
+  grid.innerHTML=filtered.map(cardHTML).join('');
+  resultCount.textContent=`${filtered.length} of ${agents.length} agents`;
+  emptyState.style.display=filtered.length?'none':'block';
+  document.querySelectorAll('.card').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),i*55));
+}
+function listBlock(title,items,ordered=false){
+  if(!items||!items.length)return '';
+  return `<section class="detail-block"><h3>${esc(title)}</h3><${ordered?'ol':'ul'} class="${ordered?'numbered':'list'}">${items.map(x=>`<li>${esc(x)}</li>`).join('')}</${ordered?'ol':'ul'}></section>`
+}
+function openAgent(id,pushHash=true){
+  const a=agents.find(x=>x.id===id);if(!a)return;
+  lastFocus=document.activeElement;
+  const flow=a.flow&&a.flow.length?`<section class="detail-block"><h3>How it works</h3><div class="flow" style="--flow-cols:${a.flow.length}">${a.flow.map(x=>`<div class="flow-step"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>${a.note?`<p style="margin-top:14px">${esc(a.note)}</p>`:''}</section>`:'';
+  const prompts=a.prompts&&a.prompts.length?`<section class="detail-block"><h3>Example prompts</h3><div class="prompts">${a.prompts.map((p,i)=>`<div class="prompt">“${esc(p)}”<button type="button" aria-label="Copy prompt" data-copy-prompt="${i}">⧉</button></div>`).join('')}</div></section>`:'';
+  const sourceNote=a.sourceLimited?`<p class="source-note">The source presentation does not include a dedicated detail page for this agent. This profile therefore uses only the overview description and embedded launch link</p>`:'';
+  modalBody.innerHTML=`
+    <section class="modal-hero">
+      <div class="card-icon">${icons[a.icon]}</div>
+      <div class="modal-labels"><span class="pill">${esc(a.category)}</span><span class="pill">${esc(a.platform)}</span><span class="pill">${esc(a.status)}</span></div>
+      <h2 id="modalTitle">${esc(a.name)}</h2>
+      <p class="modal-tagline">${esc(a.tagline)}</p>
+      <div class="modal-actions"><a class="btn launch" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">Try it out ↗</a><button class="btn copy-link" type="button" data-copy-link="true">Copy link</button></div>
+    </section>
+    ${flow}
+    ${sourceNote?`<section class="detail-block"><h3>Source note</h3>${sourceNote}</section>`:''}
+    <div class="detail-grid">${listBlock('What it does',a.what)}${listBlock('Best use cases',a.best)}</div>
+    ${listBlock('How to use it',a.how,true)}
+    ${prompts}
+    ${a.guardrails&&a.guardrails.length?`<section class="detail-block"><h3>${a.id==='storyline'?'Quality rules':'Guardrails'}</h3><div class="guardrails">${a.guardrails.map(g=>`<span class="guardrail">${esc(g)}</span>`).join('')}</div></section>`:''}`;
+  modal.classList.add('open');document.body.style.overflow='hidden';
+  modal.querySelector('.modal-panel').scrollTop=0;
+  modal.dataset.agent=id;
+  if(pushHash)setRouteHash(id);
+  setTimeout(()=>modal.querySelector('.close').focus(),0);
+}
+function closeModal(updateHash=true){
+  modal.classList.remove('open');document.body.style.overflow='';
+  if(updateHash&&location.hash.startsWith('#')&&agents.some(a=>'#'+a.id===location.hash))setRouteHash('directory');
+  if(lastFocus)lastFocus.focus();
+}
+function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>toast.classList.remove('show'),1500)}
+function setRouteHash(hash){try{history.pushState(null,'',`#${hash}`)}catch(e){try{location.hash=hash}catch(_){}}}
+async function copyText(text,msg){
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{throw new Error('fallback')}}
+  catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}
+  showToast(msg)
+}
+
+filters.addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;activeCategory=b.dataset.category;renderFilters();renderCards()});
+search.addEventListener('input',renderCards);
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-details]');if(b)openAgent(b.dataset.details)});
+modal.addEventListener('click',e=>{
+  if(e.target.closest('[data-close]'))closeModal();
+  const cp=e.target.closest('[data-copy-prompt]');if(cp){const a=agents.find(x=>x.id===modal.dataset.agent);copyText(a.prompts[+cp.dataset.copyPrompt],'Prompt copied')}
+  if(e.target.closest('[data-copy-link]')){const a=agents.find(x=>x.id===modal.dataset.agent);copyText(a.url,'Link copied')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});
+window.addEventListener('popstate',()=>{const id=location.hash.slice(1);if(agents.some(a=>a.id===id))openAgent(id,false);else if(modal.classList.contains('open'))closeModal(false)});
+
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4*.055)+'s';io.observe(el)});
+
+renderFilters();renderCards();
+const initial=location.hash.slice(1);if(agents.some(a=>a.id===initial))setTimeout(()=>openAgent(initial,false),150);
+</script>
+</body>
+</html>
